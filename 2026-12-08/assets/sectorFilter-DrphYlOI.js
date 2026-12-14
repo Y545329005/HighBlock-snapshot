@@ -1,0 +1,1 @@
+const e="hbtc-sector-filter";function c(t){try{localStorage.setItem(e,String(t))}catch{}}function o(){try{const t=localStorage.getItem(e);return t&&localStorage.removeItem(e),t||""}catch{return""}}export{c as s,o as t};

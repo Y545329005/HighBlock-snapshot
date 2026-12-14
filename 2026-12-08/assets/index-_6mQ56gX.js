@@ -1,0 +1,1 @@
+const n=()=>{const a=window.location.hash.slice(1).split("/")[0];window.parent!==window&&window.parent.postMessage({type:"page-change",hash:a},"*")};window.addEventListener("hashchange",n);window.addEventListener("message",a=>{a.data.type==="navigate"&&(window.location.hash=a.data.hash)});n();

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HighBlock 原型快照 · 固定基线</title>
+<style>
+  :root { color-scheme: light dark; --ink:#16181d; --muted:#6b7280; --line:#e5e7eb; --bg:#fff; --panel:#f7f7f8; --gold:#8a6d2f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink:#e8e8ea; --muted:#9aa0aa; --line:#2a2d33; --bg:#0f1115; --panel:#171a20; --gold:#c9a75a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang HK","PingFang SC","Microsoft YaHei",sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 26px; font-weight: 650; letter-spacing: .01em; margin: 0 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 40px 0 12px; }
+  .card { border:1px solid var(--line); border-radius:14px; padding:20px; background:var(--panel); }
+  .row { display:flex; flex-wrap:wrap; gap:12px 28px; align-items:baseline; }
+  .date { font-size:20px; font-weight:650; }
+  .meta { color:var(--muted); font-size:14px; }
+  code { font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; background:rgba(127,127,127,.12); padding:2px 6px; border-radius:6px; }
+  .actions { margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
+  a.btn { display:inline-block; padding:10px 18px; border-radius:999px; background:var(--ink); color:var(--bg); text-decoration:none; font-weight:600; font-size:14px; }
+  a.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  ul { padding-left: 20px; margin: 0; }
+  li { margin: 6px 0; }
+  a { color: inherit; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HighBlock 原型快照</h1>
+  <p class="lead">已发布原型的冻结副本，供研发对照实现与代码质量评估。主预览站持续演进，本页内容不随之变化。</p>
+
+  <h2>可用基线</h2>
+  <div class="card">
+    <div class="row">
+      <span class="date">2026-12-08</span>
+      <span class="meta">commit <code>20bba2b</code> · 2026-12-08 17:55 · 296 文件 / 7.4MB</span>
+    </div>
+    <p class="note">12-08 线上部署的完整克隆，含探索、投资、基金、资产、委托账户、后台全量页面。</p>
+    <div class="actions">
+      <a class="btn" href="./2026-12-08/">打开快照</a>
+      <a class="btn ghost" href="./2026-12-08/SNAPSHOT.md">版本卡</a>
+      <a class="btn ghost" href="./2026-12-08/SHA256SUMS">校验清单</a>
+    </div>
+  </div>
+
+  <h2>使用说明</h2>
+  <ul>
+    <li>深链形式：<code>{base}#projects</code>、<code>{base}#projects/p1</code>、<code>{base}#admin/projects</code>。</li>
+    <li>每版目录自包含、只增不改；<code>SHA256SUMS</code> 用于核对文件未被替换。</li>
+    <li>快照与主站共用域名，已通过 storage 命名空间隔离本地数据，可放心点击。</li>
+    <li>判断某功能是否属于本基线：<code>git log --oneline 20bba2b..main</code> 之外的都算。</li>
+  </ul>
+
+  <h2>维护约定</h2>
+  <ul>
+    <li>新基线按上线日期建目录，同步更新本页与 README。</li>
+    <li>默认保留最近 5 版。</li>
+  </ul>
+</main>
+</body>
+</html>

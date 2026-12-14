@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233660FF'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E" />
+    <title>HighBlock</title>
+    <script type="module" crossorigin src="./assets/main-B8IIje41.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/legal-MY2bw51m.js">
+    <link rel="modulepreload" crossorigin href="./assets/project-dossiers-Bf8Gjs-B.js">
+    <link rel="modulepreload" crossorigin href="./assets/data-Cv1If1ZU.js">
+    <link rel="stylesheet" crossorigin href="./assets/main--rsAU0J-.css">
+    <script>
+      /* 快照本地数据隔离（本版相对线上产物的唯一改动）
+         快照与主预览站同源（*.github.io 共用 localStorage）。12-08 的代码是
+         STATE_VERSION 74，主站已是更高版本；若不隔离，在快照里点几下就会用旧
+         快照覆盖主站演示数据。这里把所有 localStorage key 统一加命名空间前缀，
+         主站 key 不受影响，快照自身也能独立留存。 */
+      (function () {
+        var NS = 'hsnap-20261208:';
+        try {
+          var P = window.Storage && window.Storage.prototype;
+          var ls = window.localStorage;
+          if (!P || !ls) return;
+          var get = P.getItem, set = P.setItem, rem = P.removeItem, clr = P.clear;
+          function scoped(self) { return self === ls; }
+          P.getItem = function (k) { return get.call(this, scoped(this) ? NS + k : k); };
+          P.setItem = function (k, v) { return set.call(this, scoped(this) ? NS + k : k, v); };
+          P.removeItem = function (k) { return rem.call(this, scoped(this) ? NS + k : k); };
+          P.clear = function () {
+            if (!scoped(this)) return clr.call(this);
+            var keys = [];
+            for (var i = 0; i < this.length; i++) { var k = this.key(i); if (k && k.indexOf(NS) === 0) keys.push(k); }
+            for (var j = 0; j < keys.length; j++) rem.call(this, keys[j]);
+          };
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

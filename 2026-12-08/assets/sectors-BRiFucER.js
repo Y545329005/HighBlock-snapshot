@@ -1,0 +1,1 @@
+const t={芯片与算力:"chips",机器人:"robotics",AI:"ai",航空航天:"aerospace",其他:"other",互联网:"internet",先进制造:"advanced-manufacturing",电子与材料:"electronics-materials",医疗健康:"healthcare",交易与金融:"fintech",新能源:"new-energy",企业服务:"enterprise"},n=Object.fromEntries(Object.entries(t).map(([e,r])=>[r,e]));function c(e){return t[e]||""}function a(e){return n[e]||""}export{a,c as s};
